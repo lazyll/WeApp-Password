@@ -1,29 +1,36 @@
 <view class="flexBox">
   <view class="card mainBlue">
-    <view class="mainContent">
-      <image src="https://postimg.aliavv.com/markdown/2017-04-02-linuxcn_logo_r_512.fw.png" class="logo"></image>
-      <text class="nameText">运维密码</text>
-      <text class="descText">运维密码，你的好帮手</text>
-      <text class="versionText">软件版本 1.0.6 数据版本 2.0</text>
-    </view>
-  </view>
-  <view class="card mainBlue">
-    <view class="mainContent">
-      <text class="titleText">主创团队</text>
-      <text class="subTitleText">　　　开发者 ：@Bestony</text>
-      <text class="subTitleText">产品经理 ：@wxy</text>
-      <text class="subTitleText">UI 设计 ：betty </text>
-      <text class="titleText">参考文献</text>
-      <text class="subTitleText">TOTP RFC Draft</text>
-      <text class="contentText"> http://tools.ietf.org/id/draft-mraihi-totp-timebased-06.html</text>
-      <text class="subTitleText">Google Authenticator</text>
-      <text class="contentText"> https://github.com/google/google-authenticator</text>
-      <text class="titleText">开源信息</text>
-      <text class="subTitleText">项目地址</text>
-      <text class="contentText">https://github.com/LCTT/WeApp-Password</text>
-      <text class="subTitleText">License</text>
-      <text class="contentText">AGPL-3.0</text>
-    </view>
+    <text class="title">
+      关于运维密码
+    </text>
+    <image src="../../images/static/markdown/2017-04-02-linuxcn_logo_r_512.fw.png" class="logo"></image>
+    <text class="h1">
+      什么是运维密码？
+    </text>
+    <text class="p">
+      运维密码是一款为用户提供方便快捷的动态密码的微信小程序。它基于 TOTP（基于时间的一次性密码算法）技术，可以为各种网站和服务生成动态验证码。
+    </text>
+    <text class="h1">
+      技术实现
+    </text>
+    <text class="p">
+      本小程序基于 Google Authenticator 的开源实现：
+    </text>
+    <text class="contentText"> https://github.com/google/google-authenticator</text>
+    <text class="h1">
+      开源地址
+    </text>
+    <text class="contentText">https://github.com/LCTT/WeApp-Password</text>
+    <text class="contentText">
+      说明：
+          1）因小程序”运维密码“停服，当前项目基于”运维密码“开源代码修改而来；
+          2）此小程序仅用于本人方便管理使用，其他人请使用带来的风险本人概不负责；
+
+      修改内容：
+          1）将二维码生成部分修改为本地生成;
+          2）将部分静态图片资源保存到本地；
+          3）因部分资源失效，删除使用教程中linux中国教程部分。
+    </text>
   </view>
   <text class="copyright">Powered by Linux中国</text>
 </view>

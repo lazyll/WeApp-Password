@@ -3,6 +3,14 @@
 ![license](https://img.shields.io/badge/LICENSE-AGPL-blue.svg)
 ![WeApp](https://img.shields.io/badge/WeChat-6.5.5-green.svg)
 
+> 说明：
+>     1）因小程序”运维密码“停服，当前项目基于”运维密码“开源代码修改而来；
+>
+> 修改内容：
+>     1)将二维码生成部分修改为本地生成;
+>     2)将部分静态图片资源保存到本地；
+>     3）因部分资源失效，删除使用教程中linux中国教程部分。
+
 运维密码是一款为用户提供方便快捷的动态密码的微信小程序。
 
 ![](https://ooo.0o0.ooo/2017/03/25/58d5b56929842.jpg)

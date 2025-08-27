@@ -23,74 +23,39 @@ Page({
           time:date.toLocaleDateString(),
           length:lengths
         })
-        wx.login({
-          success: function (res) {
-
-            wx.request({
-              url: 'https://linux.cn/weixin/api/otp.php?login&code=' + res.code,
-              method: 'GET', // OPTIONS, GET, HEAD, POST, PUT, DELETE, TRACE, CONNECT
-              success: function (res) {
-                that.setData({
-                  openid: res.data.openid
-                })
-                var servers = wx.getStorageSync('servers');
-                servers = JSON.parse(servers);
-                var server = [];
-                servers.forEach(function(value,index,array){
-                    var obj = new Object();
-                    obj.s = value.secret;
-                    obj.b = encodeURI(value.signedBy);
-                    obj.u = value.username;
-                    obj.la = value.latitude;
-                    obj.lo = value.longitude;
-                    server.push(obj);
-                });
-                var strObj = new Object();
-                var date = new Date();
-                strObj.v = 0.2;
-                strObj.i = that.data.openid;
-                strObj.t = date.toLocaleDateString();
-                strObj.s = server;
-                strObj.e = that.data.model;
-                var text = JSON.stringify(strObj);  
-                var size = that.setCanvasSize();    
-                that.createQrCode(text, "mycanvas", size.w-10, size.h-10);
-              }
-            })
-          },
-          fail: function (res) {
-           var servers = wx.getStorageSync('servers');
-                servers = JSON.parse(servers);
-                var server = [];
-                servers.forEach(function(value,index,array){
-                    var obj = new Object();
-                    obj.s = value.secret;
-                    obj.b = encodeURI(value.signedBy);
-                    obj.u = value.username;
-                    obj.la = value.latitude;
-                    obj.lo = value.longitude;
-                    obj.n =encodeURI(value.name);
-                    obj.d =encodeURI(value.desc);
-                    server.push(obj);
-                });
-            var strObj = new Object();
-            var date = new Date();
-            strObj.v = 0.2;
-            strObj.i = 'none';
-            strObj.t = date.toLocaleDateString();
-            strObj.s = servers;
-            strObj.e = that.data.model;
-            var text = JSON.stringify(strObj);
-            var size = that.setCanvasSize();
-            that.createQrCode(text, "mycanvas", size.w, size.h);
-          }
-        })
+        // 移除外部网络请求，直接本地生成二维码
+        that.generateLocalQRCode();
       }
     })
+  },
 
-    
-    // this.createQrCode(text, "mycanvas", size.w, size.h);
-
+  // 本地生成二维码的方法
+  generateLocalQRCode: function() {
+    var that = this;
+    var servers = wx.getStorageSync('servers');
+    servers = JSON.parse(servers);
+    var server = [];
+    servers.forEach(function(value,index,array){
+        var obj = new Object();
+        obj.s = value.secret;
+        obj.b = encodeURI(value.signedBy);
+        obj.u = value.username;
+        obj.la = value.latitude;
+        obj.lo = value.longitude;
+        obj.n = encodeURI(value.name);
+        obj.d = encodeURI(value.desc);
+        server.push(obj);
+    });
+    var strObj = new Object();
+    var date = new Date();
+    strObj.v = 0.2;
+    strObj.i = 'local'; // 使用本地标识
+    strObj.t = date.toLocaleDateString();
+    strObj.s = server;
+    strObj.e = that.data.model;
+    var text = JSON.stringify(strObj);
+    var size = that.setCanvasSize();
+    that.createQrCode(text, "mycanvas", size.w, size.h);
   },
 
   //适配不同屏幕大小的canvas

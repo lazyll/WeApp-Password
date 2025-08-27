@@ -2,13 +2,6 @@
 Page({
   data: {
     book: [
-      
-      // {
-      //   title: "在 Linux 服务器使用运维密码",
-      //   color: "mainRed",
-      //   url: "/page/book/linux"
-      // }, 
-      
       {
         title: "在 OpenSSH 上使用运维密码",
         color: "mainBlue",
@@ -17,15 +10,11 @@ Page({
         title: "在 Github 上使用运维密码",
         color: "mainBlue",
         url: "/page/book/github"
-      }, {
-        title: "在 Linux 中国上使用运维密码",
-        color: "mainBlue",
-        url: "/page/book/linuxcn"
       }
     ]
   },
   onLoad: function (options) {
-    // 页面初始化 options为页面跳转所带来的参数
+    // 页面初始化 options为页面跳转所带来的参数z
   },
   onReady: function () {
     // 页面渲染完成
